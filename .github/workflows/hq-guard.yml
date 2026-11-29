@@ -69,12 +69,10 @@ jobs:
 
       - name: Run provider-agnostic HQ invariant check
         env:
-          # Configure ANY ONE provider secret (or leave all unset to skip cleanly)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          # Optional repository variables to override provider/model/endpoint
           HQ_GUARD_PROVIDER: ${{ vars.HQ_GUARD_PROVIDER }}
           HQ_GUARD_MODEL: ${{ vars.HQ_GUARD_MODEL }}
           HQ_GUARD_BASE_URL: ${{ vars.HQ_GUARD_BASE_URL }}

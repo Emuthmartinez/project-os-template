@@ -40,7 +40,7 @@ A drop-in operating system for projects built with AI coding agents. It gives ev
 
 The `Deterministic Schema & DDL Gate` job always runs and needs no keys. The `Semantic HQ Invariant Guard (Optional)` job uses the first provider it finds. With no key set, it prints a skip message and passes.
 
-Add one secret under **Settings > Secrets and variables > Actions**, at the repo or org level:
+Add any one provider secret under **Settings > Secrets and variables > Actions**, at the repo or org level, or leave them all unset to skip the LLM review. The three variables are optional and go on the **Variables** tab; they override the provider, model, or endpoint.
 
 | Name | Type | What it does | Default model |
 | :--- | :--- | :--- | :--- |
