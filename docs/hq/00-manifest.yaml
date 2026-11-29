@@ -8,14 +8,14 @@ routing:
   project_mode: "[commercial | open-core | open-source | internal]"
   market_class: "[B2B | B2C | B2B2C | Marketplace | DevTool-API | Physical-Digital | N/A]"
   persistence_profile: "[relational-multi-tenant | relational-single-user | event-analytics | stateless-none]"
-  monetization_enabled: true # Set to false for open-source or internal
+  monetization_enabled: true
 
 risk_flags:
-  touches_money: false          # Billing, payouts, escrow, accounting, invoices
-  regulated_data: false         # PII/GDPR/CCPA, HIPAA/health, PCI, SOC2
-  autonomous_ai_agents: false   # MCP, LLM tool-calling, autonomous coding agents
-  physical_world: false         # GPS, hardware/IoT, inventory, logistics, field ops
-  multi_org_hierarchy: false    # Agencies, resellers, B2B2C sub-tenants
+  touches_money: false
+  regulated_data: false
+  autonomous_ai_agents: false
+  physical_world: false
+  multi_org_hierarchy: false
 
 governance:
   founder_altitude: "[board-level | hands-on-cto]"
