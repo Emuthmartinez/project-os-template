@@ -1,0 +1,201 @@
+name: HQ Strategy & Schema Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  schema-gate:
+    name: Deterministic Schema & DDL Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce schema & migration hygiene
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, subprocess, sys
+
+          labels = {l.strip() for l in os.environ.get("PR_LABELS", "").split(",") if l.strip()}
+          approved = "schema-approved" in labels
+
+          diff = subprocess.check_output(
+              ["git", "diff", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}", "--", "*migrations/*.sql"],
+              text=True,
+              errors="replace",
+          )
+
+          added_lines = [line[1:] for line in diff.splitlines() if line.startswith("+") and not line.startswith("+++")]
+          added_sql = "\n".join(added_lines)
+
+          triggers = []
+          if re.search(r"\bCREATE\s+TABLE\b", added_sql, re.IGNORECASE):
+              triggers.append("New `CREATE TABLE` detected in ordered migrations.")
+          if re.search(r"\bCREATE\s+ROLE\b", added_sql, re.IGNORECASE):
+              triggers.append("New `CREATE ROLE` detected (use coarse module roles).")
+          if re.search(r"\bCREATE\s+(OR\s+REPLACE\s+)?FUNCTION\b", added_sql, re.IGNORECASE):
+              triggers.append("SQL function defined in ordered migrations (move to repeatable routines).")
+          if re.search(r"\bFUNCTION\s+[\w\.\"]+_v[2-9]\d*\b", added_sql, re.IGNORECASE):
+              triggers.append("Versioned `_v2`/`_v3` SQL RPC detected (adapt payloads at API edge instead).")
+
+          if triggers and not approved:
+              print("SCHEMA GATE BLOCKED — add the `schema-approved` label after human review:")
+              for t in triggers:
+                  print(f"  - {t}")
+              sys.exit(1)
+
+          print("Schema gate passed.")
+          EOF
+
+  hq-invariant-guard:
+    name: Semantic HQ Invariant Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run HQ invariant check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, subprocess, sys, urllib.request
+
+          def read_file(path):
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      return f.read()
+              except FileNotFoundError:
+                  return ""
+
+          diff = subprocess.check_output(
+              ["git", "diff", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}", "--", ".", ":!package-lock.json", ":!pnpm-lock.yaml", ":!yarn.lock"],
+              text=True,
+              errors="replace",
+          )
+
+          if not diff.strip():
+              print("Empty diff; skipping HQ guard.")
+              sys.exit(0)
+
+          diff = diff[:60000] + ("\n\n... [DIFF TRUNCATED] ..." if len(diff) > 60000 else "")
+
+          manifest = read_file("docs/hq/00-manifest.yaml")
+          arch_doc = read_file("docs/hq/architecture.md")
+          data_doc = read_file("docs/hq/data-model.md")
+          product_doc = read_file("docs/hq/product.md")
+          monetization_doc = read_file("docs/hq/monetization.md")
+
+          monetization_enabled = bool(
+              re.search(r"monetization_enabled:\s*true", manifest, re.IGNORECASE)
+              and monetization_doc
+              and not re.search(r"Status:\*?\*?\s*`?disabled`?", monetization_doc, re.IGNORECASE)
+          )
+          has_persistence = not bool(re.search(r"persistence_profile:\s*\"?stateless-none\"?", manifest, re.IGNORECASE))
+
+          checks = [
+              "1. Autonomous LLM/MCP/agent writes to accounting, billing, payouts, or unconfirmed destructive/bulk writes.",
+              "2. Missing idempotency keys or retry tests on financial, external-sync, or bulk-write endpoints.",
+              "3. Hardcoded customer/user IDs, tenant names, single-client rules, or third-party datasets.",
+              "4. Unapproved expansion into explicitly FROZEN modules in product.md.",
+              "5. Duplicate business logic across surfaces (e.g., separate MCP/mobile-only write paths).",
+          ]
+          if has_persistence:
+              checks.append("6. Violations of data-model.md (generic EAV/unvalidated JSON for money/ledgers/billing, polymorphic FKs for workflow state, or build-ahead empty tables).")
+          if monetization_enabled:
+              checks.append("7. Missing server-side tier/entitlement gating, open-core boundary violations, or margin invariant violations from monetization.md.")
+
+          system_prompt = (
+              "You are a strict CI Strategy, Architecture & Data-Model Guardrail.\n"
+              "Evaluate the PR diff ONLY against the active invariants in the provided HQ docs and 00-manifest.yaml.\n"
+              "Do NOT nitpick code style, naming, or formatting.\n\n"
+              "Check specifically for:\n" + "\n".join(checks) + "\n\n"
+              'Respond ONLY with valid JSON:\n'
+              '{"verdict": "PASS" | "FAIL", "summary": "1-2 sentence summary", '
+              '"violations": [{"rule": "Invariant name", "file": "path/to/file", "detail": "Concrete violation and fix"}]}'
+          )
+
+          sections = [
+              f"## 00-manifest.yaml\n{manifest}",
+              f"## architecture.md\n{arch_doc}",
+              f"## product.md\n{product_doc}",
+          ]
+          if has_persistence:
+              sections.append(f"## data-model.md\n{data_doc}")
+          if monetization_enabled:
+              sections.append(f"## monetization.md\n{monetization_doc}")
+          sections.append(f"## PR DIFF\n```diff\n{diff}\n```")
+
+          payload = json.dumps({
+              "model": "claude-sonnet-4-5",
+              "max_tokens": 1200,
+              "temperature": 0,
+              "system": system_prompt,
+              "messages": [{"role": "user", "content": "\n\n".join(sections)}],
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              "https://api.anthropic.com/v1/messages",
+              data=payload,
+              headers={
+                  "x-api-key": os.environ["ANTHROPIC_API_KEY"],
+                  "anthropic-version": "2023-06-01",
+                  "content-type": "application/json",
+              },
+              method="POST",
+          )
+
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              body = json.loads(resp.read().decode("utf-8"))
+
+          raw_text = body["content"][0]["text"].strip()
+          if raw_text.startswith("```"):
+              raw_text = raw_text.split("```")[1]
+              if raw_text.startswith("json"):
+                  raw_text = raw_text[4:].strip()
+
+          result = json.loads(raw_text)
+          verdict = result.get("verdict", "FAIL")
+          summary = result.get("summary", "")
+          violations = result.get("violations", [])
+
+          lines = [f"### HQ Strategy & Schema Guard: **{verdict}**", "", summary]
+          for v in violations:
+              lines.append(f"- **{v.get('rule')}** (`{v.get('file')}`): {v.get('detail')}")
+
+          comment_body = "\n".join(lines)
+
+          gh_req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['REPO']}/issues/{os.environ['PR_NUMBER']}/comments",
+              data=json.dumps({"body": comment_body}).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          urllib.request.urlopen(gh_req, timeout=30)
+
+          print(comment_body)
+          if verdict != "PASS":
+              sys.exit(1)
+          EOF
