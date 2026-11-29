@@ -1,0 +1,18 @@
+project:
+  name: "project-os-template"
+  repo_or_url: "https://github.com/Emuthmartinez/project-os-template"
+  owner_entity: "Clueless Creations LLC"
+  license: "MIT"
+
+routing:
+  project_mode: "open-source"
+  market_class: "DevTool-API"
+  persistence_profile: "stateless-none"
+  monetization_enabled: false
+
+risk_flags:
+  touches_money: false
+  regulated_data: false
+  autonomous_ai_agents: true
+  physical_world: false
+  multi_org_hierarchy: false
