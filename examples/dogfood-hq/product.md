@@ -3,7 +3,7 @@
 ## 1. Module Prioritization Matrix
 | Module | Status | Scope & Rationale |
 | :--- | :--- | :--- |
-| **Core HQ Docs + `00-manifest.yaml`** | **ELEVATE** | Single source of truth for strategy, product, architecture, data model, rubric, and optional monetization. |
+| **Core HQ Docs + `00-manifest.yaml`** | **ELEVATE** | Single source of truth for strategy, product, architecture, data model, rubric, optional monetization, `decision-log.md`, and `founder_altitude` Board-Mode protocol. |
 | **Portable Agent Skills (`.agents/skills/`)** | **ELEVATE** | Progressive-disclosure procedures (`hq-bootstrap`, `hq-adopt`, `hq-backlog-sweep`, `hq-schema-review`, `hq-pre-pr-check`) that work across Claude Code, Codex, Cursor, and Gemini CLI. |
 | **Two-Stage CI Guard (`hq-guard.yml`)** | **ELEVATE** | Deterministic DDL/schema gate (zero LLM cost) + manifest-aware semantic invariant guard. |
 | **Real-World Examples (`examples/`)** | **PRODUCTIZE** | Filled examples for B2B SaaS, Marketplace/B2C, and Pure OSS so users see "good" immediately. |

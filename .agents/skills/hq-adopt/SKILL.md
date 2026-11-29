@@ -27,7 +27,7 @@ Before asking questions, present a concise **Observed Reality Report** to the fo
 ## Step 3 — Targeted Gap Interview (Max 2 Short Rounds)
 Ask ONLY what cannot be inferred from code:
 - **Round 1 (Business & Scope):** Confirm/correct the proposed `00-manifest.yaml`; assign each discovered module a status (`ELEVATE`, `MONETIZE`, `PRODUCTIZE`, `TIME-BOX`, `FREEZE`); confirm anti-positioning, Rule of 3 / design partner boundaries, and current-cycle milestones.
-- **Round 2 (Remediation & Guardrails):** Confirm which discovered tech debt will be fixed now (Stage 0 CI/DDL separation, dropping dead tables, ledger consolidation) vs. deferred (Strangler pattern for new work only), and confirm the designated test tenant/environment.
+- **Round 2 (Remediation & Guardrails):** Confirm which discovered tech debt will be fixed now (Stage 0 CI/DDL separation, dropping dead tables, ledger consolidation) vs. deferred (Strangler pattern for new work only), confirm `founder_altitude` (`board-level` vs. `hands-on-cto`) so agents know how to escalate going forward, and confirm the designated test tenant/environment.
 
 ## Step 4 — Generate HQ Docs & Non-Disruptive Rollout PR
 1. Populate `docs/hq/00-manifest.yaml` and all `docs/hq/*.md` files reflecting **both** the target invariants and a `## Current Strangler / Transition Exceptions` note so `hq-guard.yml` enforces rules on **new diffs only** without blocking existing legacy files.

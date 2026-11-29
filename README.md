@@ -6,7 +6,7 @@ A drop-in operating system for projects built with AI coding agents. It gives ev
 2. `.agents/skills/`: five portable skills in the open [Agent Skills](https://agentskills.io) format. `.claude/skills` is a symlink to the same folder.
 3. `.github/workflows/hq-guard.yml`: two CI checks. A regex schema gate blocks unapproved DDL and needs no keys. An optional LLM review checks each PR diff against `docs/hq/` with any provider you choose.
 
-`docs/hq/` holds the project plan (manifest, strategy, product, architecture, data model, rubric, monetization) as placeholder templates. It works for B2B, B2C, B2B2C, Marketplace, DevTool-API, Physical-Digital, Open-Core, Pure OSS, and Internal projects. The skills work in Claude Code, Codex, Cursor, Gemini CLI, and VS Code.
+`docs/hq/` holds the project plan (manifest, strategy, product, architecture, data model, rubric, monetization, and decision log) as placeholder templates. It works for B2B, B2C, B2B2C, Marketplace, DevTool-API, Physical-Digital, Open-Core, Pure OSS, and Internal projects. The skills work in Claude Code, Codex, Cursor, Gemini CLI, and VS Code.
 
 ## Skills
 
@@ -17,6 +17,10 @@ A drop-in operating system for projects built with AI coding agents. It gives ev
 | `hq-backlog-sweep` | Triaging issues. Gives each one KEEP, RE-SCOPE, FREEZE, or CANCEL. |
 | `hq-schema-review` | Before any table, column, role, policy, or SQL function change. |
 | `hq-pre-pr-check` | Right before opening a PR. Runs the CI rules locally. |
+
+## Board-Mode Governance
+
+With `governance.founder_altitude: board-level` in `docs/hq/00-manifest.yaml`, agents stop asking the founder about reversible work. They decide Two-Way Doors, ship on the test tenant, and log those choices in `docs/hq/decision-log.md`. They only ping the founder for One-Way Doors, and only with a 4-line plain-English Board Memo.
 
 ## Option A: New project (60 seconds)
 

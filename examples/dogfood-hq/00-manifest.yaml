@@ -16,3 +16,8 @@ risk_flags:
   autonomous_ai_agents: true
   physical_world: false
   multi_org_hierarchy: false
+
+governance:
+  founder_altitude: "board-level"
+  require_board_memo: true
+  log_two_way_doors: true
