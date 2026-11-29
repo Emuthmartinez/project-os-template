@@ -8,10 +8,11 @@
 - **License:** `MIT`
 - **Category:** Agent-Native Project & Business Operating System (Drop-in HQ + Skills + CI Guardrails)
 - **Anti-Positioning (Never Call Ourselves):** "Prompt library", "AI boilerplate generator", "multi-agent orchestration framework", or "enterprise governance suite."
-- **Top 3 Problems Solved:**
+- **Top 4 Problems Solved:**
   1. **Agent-driven schema & architecture sprawl:** Stops parallel coding agents from creating hundreds of tables, duplicate endpoints, and unapproved migrations.
   2. **Strategy-to-code drift:** Forces every PR and ticket to stay aligned with positioning, scope boundaries, and unit economics via automated CI checks.
   3. **Tool lock-in across AI coding clients:** Uses open standards (`AGENTS.md` + `.agents/skills/` `SKILL.md` with `.claude/` symlinks) so one repo works identically in Claude Code, Codex, Cursor, Gemini CLI, and VS Code.
+  4. **Founder question fatigue:** Stops agents from interrupting founders with low-level engineering questions or reversible Two-Way Doors by enforcing autonomous decision logging and jargon-free 4-line Board Memos for One-Way Doors.
 
 ## 2. Audience & Adoption
 - **Primary Wedge (Core User):** Solo founders, indie hackers, and small engineering teams building commercial or open-source software primarily with AI coding agents.

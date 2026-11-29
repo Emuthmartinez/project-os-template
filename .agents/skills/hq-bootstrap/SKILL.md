@@ -13,14 +13,16 @@ Do NOT write application code or migrations until `docs/hq/*` is populated and a
 2. Follow the conditional routing branches strictly—skip irrelevant market or monetization blocks.
 3. Push back on vague answers: challenge "everyone" (demand a wedge), "unlimited" (demand a value metric or abuse cap), "just use JSON" (enforce typed zones), and "the AI will handle it" (demand deterministic boundaries).
 4. Propose concrete defaults when the user is undecided and record assumptions explicitly.
+5. If `founder_altitude: board-level`, translate every technical question in Phases 3–4 into plain-English business/risk tradeoffs with a recommended default so the founder never has to decipher engineering jargon.
 
 ## Phase 0 — Classification & Routing Gate (Always Run)
-Ask these 5 questions to populate `docs/hq/00-manifest.yaml`:
+Ask these 6 questions to populate `docs/hq/00-manifest.yaml`:
 1. **Identity & License:** Project name, URL/repo, owner/entity, and license (`Proprietary`, `MIT`, `Apache-2.0`, `AGPL-3.0`, `BSL`).
 2. **Project Mode:** `commercial`, `open-core`, `open-source`, or `internal`.
 3. **Market Class:** `B2B`, `B2C`, `B2B2C`, `Marketplace`, `DevTool-API`, `Physical-Digital`, or `N/A`.
 4. **Persistence Profile:** `relational-multi-tenant`, `relational-single-user`, `event-analytics`, or `stateless-none`.
 5. **Risk Flags:** Which apply? `touches_money`, `regulated_data`, `autonomous_ai_agents`, `physical_world`, `multi_org_hierarchy`.
+6. **Founder Altitude:** Should agents operate in `board-level` mode (default: agents handle Two-Way Doors autonomously and only escalate One-Way Doors as 4-line plain-English Board Memos) or `hands-on-cto` mode (technical tradeoffs discussed directly)?
 
 ## Phase 1 — Strategy & Market-Specific Routing (Always Run)
 Ask: (a) Top 1–3 concrete problems solved, (b) Anti-positioning labels to avoid, (c) 2 milestones for this cycle.
