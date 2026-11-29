@@ -1,4 +1,4 @@
-<!-- AGENT_PROMPT: Before editing this file, verify changes against 00-manifest.yaml. If market_class or project_mode changes, re-run the matching Phase 1 branch in BOOTSTRAP.md and escalate to a human for approval. -->
+<!-- AGENT_PROMPT: Before editing this file, verify changes against 00-manifest.yaml. If market_class or project_mode changes, re-run the matching Phase 1 branch of the `hq-bootstrap` skill and escalate to a human for approval. -->
 
 # Strategy & Positioning
 
