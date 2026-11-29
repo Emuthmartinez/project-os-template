@@ -59,7 +59,7 @@ jobs:
           EOF
 
   hq-invariant-guard:
-    name: Semantic HQ Invariant Guard
+    name: Semantic HQ Invariant Guard (Optional)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -67,9 +67,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Run HQ invariant check
+      - name: Run provider-agnostic HQ invariant check
         env:
+          # Configure ANY ONE provider secret (or leave all unset to skip cleanly)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          # Optional repository variables to override provider/model/endpoint
+          HQ_GUARD_PROVIDER: ${{ vars.HQ_GUARD_PROVIDER }}
+          HQ_GUARD_MODEL: ${{ vars.HQ_GUARD_MODEL }}
+          HQ_GUARD_BASE_URL: ${{ vars.HQ_GUARD_BASE_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -86,12 +94,99 @@ jobs:
               except FileNotFoundError:
                   return ""
 
+          def detect_provider():
+              explicit = os.environ.get("HQ_GUARD_PROVIDER", "").strip().lower()
+              if explicit in ("off", "none", "disabled", "false"):
+                  return None
+              if explicit:
+                  return explicit
+              if os.environ.get("GEMINI_API_KEY"):
+                  return "gemini"
+              if os.environ.get("OPENAI_API_KEY"):
+                  return "openai"
+              if os.environ.get("ANTHROPIC_API_KEY"):
+                  return "anthropic"
+              if os.environ.get("LLM_API_KEY") and os.environ.get("HQ_GUARD_BASE_URL"):
+                  return "openai-compatible"
+              return None
+
+          def call_llm(provider, system_prompt, user_prompt):
+              model_override = os.environ.get("HQ_GUARD_MODEL", "").strip()
+
+              if provider == "gemini":
+                  api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+                  if not api_key:
+                      raise RuntimeError("HQ_GUARD_PROVIDER=gemini but GEMINI_API_KEY is unset.")
+                  model = model_override or "gemini-2.5-flash"
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                  payload = {
+                      "systemInstruction": {"parts": [{"text": system_prompt}]},
+                      "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                      "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+                  }
+                  headers = {"x-goog-api-key": api_key, "content-type": "application/json"}
+                  req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      body = json.loads(resp.read().decode("utf-8"))
+                  return body["candidates"][0]["content"]["parts"][0]["text"]
+
+              if provider in ("openai", "openai-compatible"):
+                  if provider == "openai":
+                      api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+                      base_url = "https://api.openai.com/v1"
+                      model = model_override or "gpt-4.1-mini"
+                  else:
+                      api_key = os.environ.get("LLM_API_KEY", "").strip()
+                      base_url = os.environ.get("HQ_GUARD_BASE_URL", "").strip().rstrip("/")
+                      model = model_override or "gpt-4.1-mini"
+                  if not api_key or not base_url:
+                      raise RuntimeError(f"Missing API key or base URL for provider={provider}.")
+                  payload = {
+                      "model": model,
+                      "temperature": 0,
+                      "response_format": {"type": "json_object"},
+                      "messages": [
+                          {"role": "system", "content": system_prompt},
+                          {"role": "user", "content": user_prompt},
+                      ],
+                  }
+                  headers = {"Authorization": f"Bearer {api_key}", "content-type": "application/json"}
+                  req = urllib.request.Request(f"{base_url}/chat/completions", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      body = json.loads(resp.read().decode("utf-8"))
+                  return body["choices"][0]["message"]["content"]
+
+              if provider == "anthropic":
+                  api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+                  if not api_key:
+                      raise RuntimeError("HQ_GUARD_PROVIDER=anthropic but ANTHROPIC_API_KEY is unset.")
+                  model = model_override or "claude-sonnet-4-5"
+                  payload = {
+                      "model": model,
+                      "max_tokens": 1200,
+                      "temperature": 0,
+                      "system": system_prompt,
+                      "messages": [{"role": "user", "content": user_prompt}],
+                  }
+                  headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+                  req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      body = json.loads(resp.read().decode("utf-8"))
+                  return body["content"][0]["text"]
+
+              raise RuntimeError(f"Unsupported HQ_GUARD_PROVIDER: {provider}")
+
+          provider = detect_provider()
+          if not provider:
+              print("Semantic HQ Invariant Guard skipped (optional — no LLM API key configured or HQ_GUARD_PROVIDER=off).")
+              print("Deterministic Schema & DDL Gate remains active. Set GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, or LLM_API_KEY + HQ_GUARD_BASE_URL to enable.")
+              sys.exit(0)
+
           diff = subprocess.check_output(
               ["git", "diff", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}", "--", ".", ":!package-lock.json", ":!pnpm-lock.yaml", ":!yarn.lock"],
               text=True,
               errors="replace",
           )
-
           if not diff.strip():
               print("Empty diff; skipping HQ guard.")
               sys.exit(0)
@@ -144,29 +239,7 @@ jobs:
               sections.append(f"## monetization.md\n{monetization_doc}")
           sections.append(f"## PR DIFF\n```diff\n{diff}\n```")
 
-          payload = json.dumps({
-              "model": "claude-sonnet-4-5",
-              "max_tokens": 1200,
-              "temperature": 0,
-              "system": system_prompt,
-              "messages": [{"role": "user", "content": "\n\n".join(sections)}],
-          }).encode("utf-8")
-
-          req = urllib.request.Request(
-              "https://api.anthropic.com/v1/messages",
-              data=payload,
-              headers={
-                  "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-                  "anthropic-version": "2023-06-01",
-                  "content-type": "application/json",
-              },
-              method="POST",
-          )
-
-          with urllib.request.urlopen(req, timeout=60) as resp:
-              body = json.loads(resp.read().decode("utf-8"))
-
-          raw_text = body["content"][0]["text"].strip()
+          raw_text = call_llm(provider, system_prompt, "\n\n".join(sections)).strip()
           if raw_text.startswith("```"):
               raw_text = raw_text.split("```")[1]
               if raw_text.startswith("json"):
@@ -177,7 +250,7 @@ jobs:
           summary = result.get("summary", "")
           violations = result.get("violations", [])
 
-          lines = [f"### HQ Strategy & Schema Guard: **{verdict}**", "", summary]
+          lines = [f"### HQ Strategy & Schema Guard ({provider}): **{verdict}**", "", summary]
           for v in violations:
               lines.append(f"- **{v.get('rule')}** (`{v.get('file')}`): {v.get('detail')}")
 
