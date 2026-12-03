@@ -15,4 +15,5 @@ license: MIT
    - **Multi-Tenant Purity:** Any hardcoded customer IDs, tenant names, or single-client rules?
    - **Scope & Surface:** Any unauthorized edits to `FREEZE` modules or duplicated Web vs. MCP/Mobile business logic?
    - **Monetization *(if enabled)*:** Any paid/Growth/Scale feature missing a server-side entitlement check + test?
+   - **Verification & Digital Twin Hygiene:** Exercise changed behavior through a headless vertical slice where relevant. For external HTTP dependencies, prefer stateful local twins backed by recorded sandbox contracts. Record the exact test command, environment, results, and unverified boundaries as a repeatable PR Proof Receipt.
 4. Fix any findings before opening the PR, and include a 3-line **HQ Guard Self-Check** summary in the PR description.
