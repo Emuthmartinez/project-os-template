@@ -21,3 +21,10 @@ governance:
   founder_altitude: "[board-level | hands-on-cto]"
   require_board_memo: true
   log_two_way_doors: true
+
+# Optional portfolio routing. Keep private links out of public repositories.
+# parent_hq:
+#   name: "[Holding Company]"
+#   start_here_url: "[Parent HQ front door]"
+#   operating_contract_url: "[Parent operating contract]"
+#   lane_priority: "[P1 Focus | P2 Build | P3 Maintain | Parked]"
