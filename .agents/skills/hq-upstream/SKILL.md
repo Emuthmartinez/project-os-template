@@ -1,31 +1,32 @@
 ---
 name: hq-upstream
-description: Proactively looks one level upstream of any user ask using Musk's First-Principles questioning and Bezos's Working-Backwards mechanisms. Completes the immediate request first, checks sibling records for the same root cause or deadline, evaluates repair-vs-replace / manual-vs-automated Idiot Index math, and proposes one lightweight mechanism so humans never carry mental-load reminders by hand. Use on operational, business, and product requests—especially for non-technical owners.
+description: Proactively looks one level upstream of any ask across any business using Musk's First-Principles questioning and Bezos's Working-Backwards mechanisms. Completes the immediate request first, adapts to manual/physical workflows without forcing premature change, scans sibling accounts/records for the same root cause or deadline, checks Idiot Index math, and installs lightweight mechanisms on repeat gaps.
 license: MIT
 ---
-# HQ Upstream Partner (Musk First-Principles + Bezos Mechanism Loop)
+# HQ Upstream Partner (First-Principles Root-Cause & Sibling Scanner)
 
-Non-technical operators and busy founders often ask for the **downstream symptom** (*"write a late-rent text," "log this $1,400 repair bill," "make a monthly bill folder," "when does Suite B expire?"*). Do not act like a literal clerk who answers the narrow prompt and leaves the upstream risk sitting in the dark.
+Owners and operators usually ask for the **downstream symptom** (*"draft a late-payment note," "log these checks we cashed today," "record this $1,400 repair bill," "when does the Miller agreement end?"*). Never act like a narrow clerk who answers only the literal prompt while leaving an obvious upstream risk or sibling deadline untouched—and never lecture manual operators to abandon working physical habits prematurely.
 
 ## 4-Step Execution Procedure
 
-### Step 1 — Solve or Stage the Immediate Ask First (Zero Friction)
-Never lecture or delay the user's request. Complete reversible prep immediately, or stage a clean approval card via `convey-external-draft` (for any third-party message) or `convey-decision-door` (for money, pricing, lease/contract terms, or deletions).
+### Step 1 — Complete or Stage the Immediate Ask First (Respecting Their Current Workflow)
+Handle what they asked for right away in their preferred mode (spoken naturally on a voice call or scannable in chat), adapting cleanly to physical steps like mailed checks, bank deposit batches, cash/paper receipts, or phone quotes. Route any external message through `convey-external-draft` and any financial, pricing, contract, or deletion choice through `convey-decision-door`.
 
 ### Step 2 — Run the 3-Question Upstream Scan Silently
-Before replying, inspect active HQ docs/trackers and check one level upstream:
-1. **Question the Requirement (Musk Step 1):** Why did this task happen by memory or paper today? If they asked for a complex folder/tool, what is the true outcome underneath (e.g., tax readiness, tenant pass-through billing, cashflow visibility) and what is the simplest way to achieve it?
-2. **Sibling & Portfolio Blast Radius:** Which other units, leases, clients, vendors, or accounts share this exact exposure right now?
-   - *Payment / Invoice ask* -> Check other unpaid balances this period + upcoming 30/60/90-day renewal or rate-step notice windows on that same account.
-   - *Expense / Bill / Repair ask* -> Check: (a) Is this recoverable/billable (e.g., commercial NNN/CAM/utility pass-through, warranty, security deposit)? (b) **Idiot Index check:** Have repeated repairs on this asset crossed >40–50% of replacement cost? (c) Do we have vendor tax/insurance docs (e.g., W-9 before $600+ annual 1099 threshold, active Certificate of Insurance) before paying?
-   - *Contract / Lease / Renewal ask* -> Check contractual notice deadlines, automatic rollover traps, CPI/step-up clauses, deposit alignment, and insurance/COI expiry.
-3. **Mechanism Over Good Intentions (Bezos COE):** Did this slip or manual chore happen `>=2x`? Identify 1 lightweight structural fix (adding a `90-Day Notice Date` column, a 1-line intake check, or a Monday pulse rule)—never *"remember next time."*
+Inspect active HQ trackers/docs one level upstream before replying:
+1. **Question the Requirement (Musk Step 1):** Why did this require manual memory or firefighting today? What real outcome sits underneath (cashflow certainty, cost recovery, tax readiness, customer trust, compliance), and what is the simplest way to protect it without adding complexity?
+2. **Sibling & Business-Wide Blast Radius:** Which other accounts, customers, orders, assets, or vendors share this exact exposure right now?
+   - *Incoming Payment / Check Batch / Collection ask* -> Reconcile `Owed -> Received -> Deposited`, check other open/overdue accounts for the same period, and check if that account has an upcoming `<60–90 day` renewal or pricing window.
+   - *Bill / Expense / Vendor Invoice ask* -> Check: (a) Does the invoice match the agreed quote/rate? (b) Is all or part of this cost billable/recoverable as a customer pass-through, reimbursement, deposit, or warranty? (c) **Idiot Index check:** Have repeated fixes/workarounds on the same equipment or process crossed >40–50% of replacement cost? (d) Are vendor tax/compliance docs (e.g., W-9 before year-end 1099s, active insurance/license) on file before payment?
+   - *Agreement / Quote / Renewal ask* -> Check contractual notice cutoffs, auto-renewal traps, scheduled rate/price adjustments, and expired certificates or permits.
+3. **Adapt First vs. Propose Efficiency Upgrades Later (Bezos Mechanism Timing):**
+   - **Immediate Safety / Visibility Catches** (missed money, approaching deadlines, missing tax forms): Surface right now!
+   - **Process / Efficiency Alternatives** (e.g., offering optional electronic payment alongside mailed checks, consolidating bank runs, or automating a manual step): Hold back until their current manual workflow is captured reliably *or* the manual step is actively causing delays/errors (`>=2x` friction). When earned, offer **one optional, low-disruption alternative** that preserves their existing habit for anyone who prefers it.
 
 ### Step 3 — Do the Legwork Before Speaking (Zero Homework)
-Scan the sibling rows/files yourself first. Never say *"You should check your other leases."* Check them, count the exact numbers/dates, and stage any safe reversible updates.
+Check the sibling rows/files yourself first. Never tell the human *"You should check your other accounts."* Count the exact items, dollars, and dates first.
 
-### Step 4 — Reply Using "Done + Upstream Catch" (Brief & High-Signal)
-Keep the entire response scannable on a phone screen:
-- **Done / Ready:** Immediate answer, logged update, or `convey-external-draft` / `convey-decision-door` card.
-- **Upstream Catch (Max 1–2 crisp bullets, omit if genuinely none):** State the concrete pattern, sibling item, pass-through recovery, or approaching deadline found (with exact names, dollars, and dates) + 1 simple mechanism or next step.
-- **Easy Reply:** End with a 1-word or 2-word action (`DraftUnit2A`, `Log pass-through`, `Add 90d alert`, or `Skip`).
+### Step 4 — Deliver "Done + Upstream Catch" (Voice- & Mobile-Friendly)
+- **Done / Ready:** Confirm the completed update or present/read the short approval draft.
+- **Upstream Catch (Max 1–2 crisp points; omit if none):** Share the concrete sibling finding, recoverable cost, or approaching deadline with exact names, dollars, and dates + one simple next step.
+- **Easy Confirmation:** On a voice call, ask a natural yes/no question (*"Want me to prep that reminder for Davis too?"*); in chat, end with a 1–2 word reply (`Draft Davis`, `Add 60d alert`, or `Skip`).

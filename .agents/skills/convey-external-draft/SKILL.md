@@ -9,8 +9,8 @@ license: MIT
 2. **Strip All AI Tells:** Zero em dashes (`—`); ban filler (*"I hope this finds you well," "Super excited," "Delve," "Seamless," "Let's dive in"*). Keep Slack <120 words and emails crisp with the ask in the first 2 sentences.
 3. **Protect Boundaries Naturally:** Never cite internal jargon (*"Rule of 3," "P3 freeze"*) to external contacts. Commit to the outcome using the simplest workflow without promising open-ended custom builds.
 ## Output Format
-- **To:** [Person + Channel or Email Subject]
+- **To:** [Person + Channel (Text / Email / Printed Letter) or Subject]
 - **Context & Boundary:** [1 line on what they asked and the boundary protected]
 - **Draft:**
-  > [Exact clean message text, ready to copy or send]
-- **Reply:** `Send`, `Edit: [your tweak]`, or `Skip`
+  > [Exact clean message text, ready to copy, print, or send]
+- **Confirm:** `Send`, `Edit: [your tweak]`, or `Skip` *(on a live voice/phone call, read the short draft aloud naturally, confirm any tweaks verbally, and paste the final text in chat/Drive ready to use).*
