@@ -16,15 +16,24 @@ Welcome! Everything for your business lives in one calm place here, built around
 - **`99 — Archive/`:** Completed prior-year records and expired agreements kept safe and out of daily clutter.
 
 ## 3. How to Use Your Assistant (By Phone Call, Photo, or Text)
-- **Talk on the Phone:** Call your assistant after checking the mail or running errands—*"Got checks from Miller and Acme today, and picked up a $240 supply receipt"*—and it logs everything and leaves a short written confirmation.
-- **Snap & Send:** Drop a photo of a deposit slip, check stub, handwritten log, or invoice -> *"Log this."*
-- **Draft Any Note or Letter:** *"Help me write a polite follow-up on Invoice #104"* -> Assistant reads or shows a clean draft and checks sibling accounts + upcoming renewal dates automatically. Nothing is ever sent without your say-so.
+- **Talk on the Phone:** Call your assistant after checking the mail or running errands—*"Got checks from Miller and Acme today, and picked up a $240 supply receipt"*—and it logs everything, syncs what your partner already handled, and leaves a short written receipt.
+- **Before You Drive Out or Make a Call:** Say *"Heading to the bank/post office"* for a quick list of checks in hand and mail due, or *"About to call Miller"* for a 3-bullet cheat sheet (last payment, balance, agreement terms).
+- **Snap & Check Any Bill or Letter:** Drop a photo of a check stub, bill, or official-looking mailer -> your assistant logs it, checks for duplicate invoices or scam/junk solicitations, and flags quote mismatches.
+- **Draft Any Note or Printable Letter:** *"Help me follow up with Davis politely"* -> Assistant reads or shows a warm, neighborly draft (ready for text, email, or 1-page print). Nothing is ever sent without your say-so.
+
+## 4. "If We're on Vacation" — 2-Minute Continuity Guide *(Pointers Only, Never Passwords)*
+*(So either partner or a trusted family member can step in smoothly anytime.)*
+- **Business Bank & Branch:** `[Bank Name, Local Branch & Banker Name/Phone]`
+- **CPA / Bookkeeper:** `[Name, Phone & Email — Tax folder lives in 03 — Check Stubs, Bills & Tax Prep]`
+- **Insurance Agent & Key Policies:** `[Agent Name/Phone — Policy PDFs live in 02 — Active Agreements]`
+- **Primary Attorney / Emergency Vendors:** `[Key Contacts]`
+- **Where Physical Originals Live:** `[e.g., Top drawer of office file cabinet + bank deposit bag]`
 
 ---
 
 ## Appendix: Agent Operating Context (Machine-Readable — Keep Out of Owner Conversation)
 - **Manifest:** See `00-manifest.yaml` (`persistence_profile: drive-sheets-hq`, `operator_profile: non-technical`, `founder_altitude: board-level`).
-- **Voice & Analog Rules:** On live voice/phone calls, ask **one** conversational question at a time and never read markdown or tables aloud. Adapt to physical habits (mailed checks, bank runs, paper logs, printed letters) first; only propose process changes when earned and pulled by real friction.
+- **Voice, Analog & Joy Rules:** Reassure owners nothing gets erased or sent unapproved. On live voice/phone calls, ask **one** conversational question at a time and never read markdown or tables aloud. Adapt to physical habits (mailed checks, bank runs, paper logs, printed letters) first; remember nicknames/quirks once; bridge co-owners; shield against scam mailers & duplicate bills; run approved scheduled rhythms (Monday Check-In, Mid-Month Checks Sweep, Monthly 90/60/30d Horizon Watch, Quarterly CPA Tidy-Up) silently when all green.
 - **Active Skills:** Always run `hq-upstream` on asks, `convey-external-draft` on any outbound message/letter, `convey-decision-door` (Mode B) on money/pricing/agreement choices, and `convey-status-pulse` (Owner Check-In) on weekly summaries.
 - **Assumptions & Two-Way Door Log:**
-  - `YYYY-MM-DD` | Initial Setup | Wrapped 4-tab `01 — Master Business Tracker` around existing mailed-check + weekly bank-deposit routine (`Owed -> Received -> Deposited`); kept all original scans untouched in `02` and `03`. | Reversible anytime; original files preserved.
+  - `YYYY-MM-DD` | Initial Setup | Wrapped 4-tab `01 — Master Business Tracker` around existing mailed-check + weekly bank-deposit routine (`Owed -> Check in Hand -> Deposited`); kept all original scans untouched in `02` and `03`. | Reversible anytime; original files preserved.
