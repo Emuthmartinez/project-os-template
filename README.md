@@ -40,7 +40,7 @@ The [Operating Model](docs/operating-model.md) covers the optional Drive HQ hier
 
 ## Option B: Existing project (60 seconds)
 
-1. Copy `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `docs/hq/`, and `.github/workflows/hq-guard.yml` into your repo.
+1. Copy `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `docs/hq/`, `docs/operating-model.md`, and `.github/workflows/hq-guard.yml` into your repo.
 2. Do the one-time GitHub setup below.
 3. Open the repo in your coding agent and say: "Adopt HQ for this existing project."
 4. The agent runs `hq-adopt`. It reads your code and schema without changing them, lists current drift, asks a short set of gap questions, and drafts `docs/hq/`.
