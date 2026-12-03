@@ -1,7 +1,7 @@
 project:
-  name: "Sample Family Property Portfolio HQ"
+  name: "[Business Name] HQ"
   repo_or_url: "Google Drive Business HQ (Zero-Code)"
-  owner_entity: "Sample Properties LLC"
+  owner_entity: "[Business / Family Entity LLC]"
   license: "Proprietary"
 
 routing:
