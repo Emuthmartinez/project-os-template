@@ -17,7 +17,7 @@ Use this universal blueprint when `hq-concierge` and `hq-upstream` support non-t
 | **Stress-free April CPA & 1099 packet** | Tag every bill/receipt by Account/Location + Tax Category on arrival; verify vendor W-9 before paying `>= $600/yr` | Tab 2 + Tab 3 (`Open Work & Vendors`) |
 | **Stop money-pit equipment & unbilled pass-through leaks** | Compare vendor invoices to quotes, flag customer-reimbursable costs, and track 12-month repeat fix spend | Tab 3 (`Open Work & Vendors`) |
 
-## 3. Universal 4-Tab Master Google Sheet (`01 — Master Business Tracker`)
+## 3. Universal 4-Tab Master Google Sheet (`Master Business Tracker`)
 *(Rename column labels gently to match the owners' everyday words—e.g., Customers, Clients, Jobs, Locations, Routes, or Accounts. Never create 12 separate monthly files.)*
 
 1. **Tab 1 — `Accounts, Customers & Agreements`:**
