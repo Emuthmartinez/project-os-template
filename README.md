@@ -51,7 +51,7 @@ The [Operating Model](docs/operating-model.md) covers the optional Drive HQ hier
 
 ## Option C: Any non-technical or pen-and-paper business (Google Drive + voice or chat, zero code)
 
-1. Share this repo or its companion Google Drive starter folder (starting with `00 — START HERE`) with your AI assistant.
+1. Share this repo or its companion Google Drive starter folder (starting with `Start Here` and `Agent Context/`) with your AI assistant.
 2. Send *"Use this to help me run my business"*—then either chat or hop on a live voice/phone call with your assistant.
 3. The agent runs `hq-concierge` and `hq-upstream`: it talks with you naturally starting from the outcomes you want off your plate, adapts around how you physically work today (mailed checks, bank runs, paper invoices, phone orders) before proposing changes, sets up a clean `[Business Name] — HQ` folder and 4-tab Master Sheet in Drive, logs voice recaps and photos for you, and gates every external message or money/agreement call on your approval.
 

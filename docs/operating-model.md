@@ -14,24 +14,27 @@ Where configured, HQ wins business-context conflicts; fix the mirror by PR rathe
 
 For portfolios, configure the optional `parent_hq` block in the manifest of a private child repo (or keep sensitive routing outside Git). Read the parent front door and contract, then the child front door. Log cross-business decisions in the parent Decision Log and project decisions in the child. Assign each outcome one directly responsible owner; role pools back each other up without making responsibility ambiguous.
 
-### Copy-ready HQ layout
+### Copy-ready HQ layout (unnumbered, human-first root + `Agent Context/`)
 
-- Root: `00 — START HERE`, manifest, agent routing, and decision log. Link the outcome tree and scorecard where applicable.
-- `01 — Strategy & Positioning`; `02 — Product & Architecture`; `03 — Monetization & Finance` (if applicable); `04 — Brand & GTM`.
-- `05 — Customers & Design Partners` where applicable: one roster/pipeline sheet, reusable blank client folder, Active/Pipeline/Paused records. Per client keep an account brief, approved agreement, living feedback log, and case study/ROI record.
-- `06 — Business Assets & Legal`; `99 — Archive` (historical snapshots, not working copies).
+Use plain, unnumbered titles across Google Drive (agents navigate by file ID, search, and links — not alphabetical prefixes). Separate human-facing docs from machine-operational material by role without duplicating facts:
+
+- **Root (human-first, crisp & visual):** `Start Here` (1–2 page visual overview + live links), outcome tree, and weekly scorecard where applicable.
+- **Core folders (only create what applies):** `Strategy & Positioning/`, `Product & Architecture/`, `Monetization & Finance/` (if applicable), `Brand & GTM/`.
+- **`Customers & Design Partners/`** where applicable: `Client Roster & Pipeline` sheet, reusable blank client folder, Active/Pipeline/Paused records. Per client keep an account brief, approved agreement, living feedback log, and case study/ROI record.
+- **`Business Assets & Legal/`** and **`Archive/`** (historical snapshots, not working copies).
+- **`Agent Context/`** (subfolder for machine-operational material): manifest, agent boot/routing rules, portable skills mirror (for Drive-only sessions), and bulky decision/audit logs so human folders stay uncluttered.
 - Keep one living document per topic. Put countable state in sheets and narrative in docs. Log entries newest first; archive superseded snapshots instead of duplicating or deleting active records.
 
-When needed, use one `Linear Ticket Queue (Staging -> Filed)` in Product & Architecture. Stage approved drafts, check the tracker for duplicates, file them, and move the stub to Filed & Synced with the ID, URL, and date. Do not mirror the live status into Drive.
+When needed, use one `Linear Ticket Queue (Staging -> Filed)` in `Product & Architecture/`. Stage approved drafts, check the tracker for duplicates, file them, and move the stub to Filed & Synced with the ID, URL, and date. Do not mirror the live status into Drive.
 
 ### Non-technical, voice-first & pen-and-paper operators (Drive-first mode)
 
 Traditional and manual businesses in any industry (local services, trades, wholesale/retail, clinics, hospitality, agriculture, agencies, or asset management) do not need Git, Linear, SQL, or custom software to run this operating model:
 
-1. **Work backward over natural voice or chat (`hq-concierge`):** On live phone/voice calls, ask one conversational question at a time without reading markdown or tables aloud. Start from the 2–3 peace-of-mind outcomes the owners want off their plate (clear cash in/out, zero missed collections or renewals, stress-free tax prep, and a home base either partner or family member can understand in two minutes), derive 3–5 weekly controllable inputs, and build only `00 — START HERE` + one 4-tab Master Sheet.
+1. **Work backward over natural voice or chat (`hq-concierge`):** On live phone/voice calls, ask one conversational question at a time without reading markdown or tables aloud. Start from the 2–3 peace-of-mind outcomes the owners want off their plate (clear cash in/out, zero missed collections or renewals, stress-free tax prep, and a home base either partner or family member can understand in two minutes), derive 3–5 weekly controllable inputs, and build only a crisp, unnumbered `Start Here` doc + one 4-tab `Master Business Tracker` sheet + a quiet `Agent Context/` subfolder.
 2. **Adapt to physical habits first—optimize only when earned (Musk 5-Step rule):** Never push owners to abandon mailed checks, bank deposit runs, cash/checkbooks, paper work orders, or phone handoffs on Day 1. Wrap the tracker around how money and work physically move today (`Owed -> Received -> Deposited/Paid`) using quick post-errand voice recaps or phone photos of stubs/bills with zero typing homework. Propose optional efficiency upgrades only after current visibility is solid or a manual bottleneck hurts.
 3. **Look upstream of every ask (`hq-upstream`):** Complete or stage the immediate ask first, then scan sibling accounts/records one level upstream for the same root cause (other overdue balances, `<60–90 day` agreement/license/insurance windows, reimbursable customer pass-through costs, quote-vs-invoice mismatches, missing vendor W-9/insurance before payout, or high repair-vs-replace Idiot Index).
-4. **Plain-English safety firewall:** Keep machine-readable manifest state tucked inside an appendix at the bottom of `00 — START HERE`. Require explicit human confirmation (`convey-decision-door` Mode B and `convey-external-draft`, spoken or written) before sending any external message, changing prices/agreements, moving money, or deleting files.
+4. **Plain-English safety firewall:** Keep machine-readable manifest state and agent rules inside `Agent Context/` so human docs stay completely jargon-free. Require explicit human confirmation (`convey-decision-door` Mode B and `convey-external-draft`, spoken or written) before sending any external message, changing prices/agreements, moving money, or deleting files.
 
 ## Actor-agnostic reliability
 

@@ -20,7 +20,7 @@
 - **5-Minute "Aha!" Path:**
   - *Greenfield Software:* Click "Use this template" → open repo in Claude Code / Codex / Cursor → say "Bootstrap this project HQ" → agent runs `hq-bootstrap` and locks `docs/hq/*` + CI guards.
   - *Brownfield Software:* Drop `.agents/skills/` + `docs/hq/` + `hq-guard.yml` into an existing repo → say "Adopt HQ for this codebase" → agent runs `hq-adopt`, audits existing sprawl/drift, and drafts `docs/hq/*` from reality.
-  - *Non-Technical / Pen-and-Paper Business (Drive-First, Zero Code):* Point any Drive-connected agent at the starter folder → say "Use this to help me run my business" → agent runs `hq-concierge` + `hq-upstream`, interviews backward from outcomes in plain English, and sets up `00 — START HERE` + one clean Master Sheet.
+  - *Non-Technical / Pen-and-Paper Business (Drive-First, Zero Code):* Point any Drive-connected agent at the starter folder → say "Use this to help me run my business" → agent runs `hq-concierge` + `hq-upstream`, interviews backward from outcomes in plain English, and sets up `Start Here`, one clean Master Sheet, and a separate `Agent Context/` folder.
 - **Compatibility & Breaking-Change Policy:** Follow SemVer on template releases; stick strictly to the portable core `agentskills.io` frontmatter (`name`, `description`, `license`, `compatibility`) so skills never break across clients.
 
 ## 3. Scope Defense (OSS Maintainer Guardrails)
