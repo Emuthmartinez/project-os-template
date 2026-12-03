@@ -12,3 +12,7 @@
 2. **Zero-Dependency CI:** `hq-guard.yml` uses only Python 3 standard library (`json`, `os`, `re`, `subprocess`, `urllib.request`) so it runs fast on any GitHub runner without `pip install` or `npm install`.
 3. **Brownfield Safety:** `hq-adopt` is strictly read-only during discovery and NEVER modifies application code, deletes tables, or alters existing CI without explicit human approval.
 4. **No Secret Leakage:** Skills and CI scripts never print environment variables, `.env` contents, or production credentials.
+
+## Optional cross-project operations
+
+[Operating model](../../docs/operating-model.md) defines portfolio routing, leases, completion heartbeats, and the registries as reusable patterns. The template itself does not need a cloud service, run a watchdog, or hold any workspace credentials.
