@@ -19,8 +19,9 @@ Strip all internal code identifiers, table/RPC names, acronym soup, and bot-plum
 2. **Risk:** [1 sentence on why guessing wrong is costly or hard to undo]
 3. **Options:** **A (Rec):** [1 concrete sentence + impact] | **B:** [1 concrete sentence + impact]
 4. **Reply:** `Approve A`, `Go B`, or `Pause`
-### Mode B: Personal / Life / Household Mode (Max 4 Lines)
-Speak like a sharp human partner (never say "One-Way Risk", "SLA", "Outcome Tree", or "Board Memo"):
-- **The call:** [Plain-English choice + exact dollar/time tradeoff]
-- **My pick:** **Option A** ([why in <=8 words]) over **Option B** ([alternative]).
-- **Reply:** `Approve A`, `Go B`, or `Skip`
+### Mode B: Non-Technical Business Owner / Family / Household Mode (Max 4 Lines)
+Use whenever `operator_profile: non-technical` or in personal/family business lanes. Speak like a trusted partner (never say "One-Way Risk", "SLA", "Outcome Tree", "Idiot Index", or "Board Memo"):
+- **The call:** [Plain-English choice + exact dollar, lease/contract, or time tradeoff]
+- **Why it matters:** [1 short plain sentence on what locks in or costs money if we wait/guess]
+- **My pick:** **Option A** ([why in <=10 words]) over **Option B** ([alternative]).
+- **Reply:** `Approve A`, `Go B`, or `Hold`

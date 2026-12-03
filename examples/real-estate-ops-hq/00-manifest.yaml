@@ -1,0 +1,24 @@
+project:
+  name: "Sample Family Property Portfolio HQ"
+  repo_or_url: "Google Drive Business HQ (Zero-Code)"
+  owner_entity: "Sample Properties LLC"
+  license: "Proprietary"
+
+routing:
+  project_mode: "internal"
+  market_class: "Real-World-Ops"
+  persistence_profile: "drive-sheets-hq"
+  monetization_enabled: false
+
+risk_flags:
+  touches_money: true
+  regulated_data: false
+  autonomous_ai_agents: true
+  physical_world: true
+  multi_org_hierarchy: false
+
+governance:
+  founder_altitude: "board-level"
+  operator_profile: "non-technical"
+  require_board_memo: true
+  log_two_way_doors: true

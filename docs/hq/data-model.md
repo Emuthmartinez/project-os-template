@@ -2,7 +2,7 @@
 
 # Data Model, Primitives & Schema Discipline
 
-*(If `persistence_profile: stateless-none` in `00-manifest.yaml`, mark this file `N/A` and skip.)*
+*(If `persistence_profile: stateless-none` in `00-manifest.yaml`, mark this file `N/A` and skip. If `persistence_profile: drive-sheets-hq` for a non-technical or Drive-first business, apply Sections 1–2 to one Master Google Sheet: keep 3–5 clean tabs instead of 50 monthly files, split **What's Owed** from **What's Paid**, log money rows append-only using reversal rows rather than overwriting history, and put critical dates/amounts in dedicated columns rather than free-text notes.)*
 
 ## 1. Core Backbone & Tenancy
 - **Immutable Tenant Root:** `[tenant_id / user_id / partner_id]` (composite FKs carry tenant ID where multi-tenant).

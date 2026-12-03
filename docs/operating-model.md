@@ -24,6 +24,15 @@ For portfolios, configure the optional `parent_hq` block in the manifest of a pr
 
 When needed, use one `Linear Ticket Queue (Staging -> Filed)` in Product & Architecture. Stage approved drafts, check the tracker for duplicates, file them, and move the stub to Filed & Synced with the ID, URL, and date. Do not mirror the live status into Drive.
 
+### Non-technical & pen-and-paper operators (Drive-first mode)
+
+Real-world businesses (such as family commercial/residential real estate, local services, trades, clinics, or agencies) do not need Git, Linear, SQL, or custom software to run this operating model:
+
+1. **Work backward from peace-of-mind outcomes (`hq-concierge`):** Start with the 2–3 outcomes the owners care about most (zero missed rent/invoices or contract renewals, clear net cashflow per property/job, stress-free tax prep, and a single home base either partner or family member can read in two minutes). Derive 3–5 weekly controllable inputs and build only the smallest Drive + Master Sheet setup needed to track them.
+2. **Delete software and human homework (Musk 5-Step rule):** Do not spin up custom apps, logins, or 20 folders when `00 — START HERE` + one 4-tab Master Sheet solves the workflow. Owners snap phone photos of handwritten ledgers, paper leases, utility bills, or contractor invoices—or dictate rough notes—and the agent extracts structured rows for a 1-word verification (`Looks good` / `Fix X`).
+3. **Look upstream of every ask (`hq-upstream`):** When an owner asks for a tactical task (a late-payment reminder, logging a repair bill, checking a lease date), complete or stage it first, then scan sibling records one level upstream for the same root cause (other unpaid units, 60/90-day renewal or CPI step-up windows, NNN/CAM pass-through recovery, missing vendor W-9/COI before payout, or high repair-vs-replace Idiot Index).
+4. **Plain-English safety firewall:** Hide all YAML/engineering jargon inside an appendix block at the bottom of `00 — START HERE`. Keep strict One-Way Door human approval (`convey-decision-door` Mode B and `convey-external-draft`) before sending any tenant/client/vendor message, changing lease/price terms, moving money, or deleting files.
+
 ## Actor-agnostic reliability
 
 1. **Deterministic plumbing:** A normally scheduled process computes lease expiry, reads completion receipts, pulls raw metrics, and flags staleness. No LLM required.
