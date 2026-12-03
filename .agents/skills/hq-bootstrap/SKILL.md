@@ -1,19 +1,20 @@
 ---
 name: hq-bootstrap
-description: Runs a routed, phase-by-phase founder interview to populate docs/hq/ and 00-manifest.yaml for a brand-new project or business. Use when docs/hq/00-manifest.yaml contains placeholder values in a greenfield repository with no existing application code. Do NOT use on an existing codebase (use hq-adopt instead).
+description: Runs a routed, phase-by-phase founder interview to populate docs/hq/ and 00-manifest.yaml for a brand-new software project or business. Use when docs/hq/00-manifest.yaml contains placeholder values in a greenfield repository with no existing application code. For non-technical or pen-and-paper / Drive-and-Sheets businesses without a codebase, use hq-concierge instead; for existing codebases, use hq-adopt.
 license: MIT
 ---
 
 # HQ Bootstrap (Greenfield Routed Interview)
 
 Do NOT write application code or migrations until `docs/hq/*` is populated and approved by the user.
+- **Routing Gate:** If the owners are non-technical, manage operations on pen/paper/spreadsheets, or want a Google Drive + Sheets Business OS without writing software yet, **stop and switch immediately to `hq-concierge`**.
 
 ## Interview Rules
-1. Ask **one phase at a time** (3–5 crisp questions per phase). Never dump all phases in one message.
+1. Ask **one phase at a time** (3–5 crisp questions per phase). Never dump all phases in one message. Start from desired customer/founder outcomes and work backward before discussing stack choices.
 2. Follow the conditional routing branches strictly—skip irrelevant market or monetization blocks.
 3. Push back on vague answers: challenge "everyone" (demand a wedge), "unlimited" (demand a value metric or abuse cap), "just use JSON" (enforce typed zones), and "the AI will handle it" (demand deterministic boundaries).
 4. Propose concrete defaults when the user is undecided and record assumptions explicitly.
-5. If `founder_altitude: board-level`, translate every technical question in Phases 3–4 into plain-English business/risk tradeoffs with a recommended default so the founder never has to decipher engineering jargon.
+5. If `founder_altitude: board-level` or `operator_profile: non-technical`, translate every technical question in Phases 3–4 into plain-English business/risk tradeoffs with a recommended default so the founder never has to decipher engineering jargon.
 
 ## Phase 0 — Classification & Routing Gate (Always Run)
 Ask these 6 questions to populate `docs/hq/00-manifest.yaml`:

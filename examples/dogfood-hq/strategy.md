@@ -15,11 +15,12 @@
   4. **Founder question fatigue:** Stops agents from interrupting founders with low-level engineering questions or reversible Two-Way Doors by enforcing autonomous decision logging and jargon-free 4-line Board Memos for One-Way Doors.
 
 ## 2. Audience & Adoption
-- **Primary Wedge (Core User):** Solo founders, indie hackers, and small engineering teams building commercial or open-source software primarily with AI coding agents.
-- **Distribution Multipliers:** GitHub Template ("Use this template"), `npx skills add` / `gemini skills install` directories, founder communities, and brownfield adoption (`hq-adopt`) on existing repos.
+- **Primary Wedge (Core User):** Solo founders, indie hackers, small engineering teams, and non-technical real-world business owners running projects or operations with AI agents.
+- **Distribution Multipliers:** GitHub Template ("Use this template"), shared Google Drive HQ starter folders (`hq-concierge`), `npx skills add` / `gemini skills install` directories, and brownfield adoption (`hq-adopt`) on existing repos.
 - **5-Minute "Aha!" Path:**
-  - *Greenfield:* Click "Use this template" → open repo in Claude Code / Codex / Cursor → say "Bootstrap this project HQ" → agent runs `hq-bootstrap` and locks `docs/hq/*` + CI guards.
-  - *Brownfield:* Drop `.agents/skills/` + `docs/hq/` + `hq-guard.yml` into an existing repo → say "Adopt HQ for this codebase" → agent runs `hq-adopt`, audits existing sprawl/drift, and drafts `docs/hq/*` from reality.
+  - *Greenfield Software:* Click "Use this template" → open repo in Claude Code / Codex / Cursor → say "Bootstrap this project HQ" → agent runs `hq-bootstrap` and locks `docs/hq/*` + CI guards.
+  - *Brownfield Software:* Drop `.agents/skills/` + `docs/hq/` + `hq-guard.yml` into an existing repo → say "Adopt HQ for this codebase" → agent runs `hq-adopt`, audits existing sprawl/drift, and drafts `docs/hq/*` from reality.
+  - *Non-Technical / Pen-and-Paper Business (Drive-First, Zero Code):* Point any Drive-connected agent at the starter folder → say "Use this to help me run my business" → agent runs `hq-concierge` + `hq-upstream`, interviews backward from outcomes in plain English, and sets up `00 — START HERE` + one clean Master Sheet.
 - **Compatibility & Breaking-Change Policy:** Follow SemVer on template releases; stick strictly to the portable core `agentskills.io` frontmatter (`name`, `description`, `license`, `compatibility`) so skills never break across clients.
 
 ## 3. Scope Defense (OSS Maintainer Guardrails)

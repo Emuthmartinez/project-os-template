@@ -6,8 +6,8 @@ project:
 
 routing:
   project_mode: "[commercial | open-core | open-source | internal]"
-  market_class: "[B2B | B2C | B2B2C | Marketplace | DevTool-API | Physical-Digital | N/A]"
-  persistence_profile: "[relational-multi-tenant | relational-single-user | event-analytics | stateless-none]"
+  market_class: "[B2B | B2C | B2B2C | Marketplace | DevTool-API | Physical-Digital | Real-World-Ops | N/A]"
+  persistence_profile: "[relational-multi-tenant | relational-single-user | drive-sheets-hq | event-analytics | stateless-none]"
   monetization_enabled: true
 
 risk_flags:
@@ -19,6 +19,7 @@ risk_flags:
 
 governance:
   founder_altitude: "[board-level | hands-on-cto]"
+  operator_profile: "[technical | non-technical]"
   require_board_memo: true
   log_two_way_doors: true
 

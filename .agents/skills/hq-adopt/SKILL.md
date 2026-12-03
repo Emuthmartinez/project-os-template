@@ -1,12 +1,13 @@
 ---
 name: hq-adopt
-description: Reverse-engineers docs/hq/ and 00-manifest.yaml for an existing codebase or running business, audits current schema/architecture/backlog drift, and runs a targeted gap interview instead of starting from scratch. Use when adding project-os-template to an existing repository with live code, migrations, or customers. Do NOT use on an empty greenfield repo (use hq-bootstrap instead).
+description: Reverse-engineers docs/hq/ and 00-manifest.yaml for an existing codebase, audits current schema/architecture/backlog drift, and runs a targeted gap interview instead of starting from scratch. Use when adding project-os-template to an existing software repository with live code, migrations, or customers. For running offline, pen-and-paper, or Drive/Sheets businesses without code, use hq-concierge instead; for empty greenfield repos, use hq-bootstrap.
 license: MIT
 ---
 
-# HQ Adopt (Brownfield Codebase & Business Onboarding)
+# HQ Adopt (Brownfield Codebase Onboarding)
 
-You are onboarding an **existing** project onto `project-os-template`. Never modify application code, drop tables, or alter production CI during discovery.
+You are onboarding an **existing** project onto `project-os-template`. Never modify application code, drop tables, delete existing Drive files, or alter production CI during discovery.
+- **Non-Code Running Business Gate:** If this is a running real-world business operated on pen and paper, binders, texts, email, or Google Drive/Sheets with **no software codebase**, switch immediately to **`hq-concierge`** (audit any existing Drive folders/sheets strictly read-only, preserve originals in place or `99 — Archive` only with approval, and build their plain-English Drive HQ working backward from outcomes).
 
 ## Step 1 — Read-Only Codebase & Schema Recon
 Inspect the repository without changing any files:
